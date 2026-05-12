@@ -1,11 +1,11 @@
-// Solución Ejercicio 1.11
+// Ejercicio 1.11
 db = db.getSiblingDB('base1');
 
-print("--- Punto 3: Apellido y Fecha de Nacimiento ---");
-db.alumnos.find({}, { apellido: 1, fechanacimiento: 1, _id: 0 }).forEach(printjson);
+print("--- Punto 3: Apellido y Fecha ---");
+// TODO: Imprimir apellido y fecha de nacimiento.
 
-print("\n--- Punto 4: Ordenados por Fecha (DESC) ---");
-db.alumnos.find().sort({ fechanacimiento: -1 }).forEach(printjson);
+print("\n--- Punto 4: Ordenar por fecha DESC ---");
+// TODO: Imprimir datos ordenados por fecha de nacimiento (mayor a menor).
 
-print("\n--- Punto 5: Nacidos a partir de 1970 ---");
-db.alumnos.find({ fechanacimiento: { $gte: new Date(1970, 0, 1) } }).forEach(printjson);
+print("\n--- Punto 5: Nacidos >= 1970 ---");
+// TODO: Imprimir alumnos que nacieron a partir de 1970.

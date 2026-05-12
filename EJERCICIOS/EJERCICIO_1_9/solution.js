@@ -1,14 +1,11 @@
-// Solución Ejercicio 1.9
+// Ejercicio 1.9
 db = db.getSiblingDB('base1');
 
 print("--- Punto 3: Autores Argentinos ---");
-db.libros.find({ 'autor.nacionalidad': 'Argentina' }).forEach(printjson);
+// TODO: Imprimir libros de autores con nacionalidad 'Argentina'.
 
 print("\n--- Punto 4: Libros de Borges ---");
-db.libros.find({ 'autor.nombre': 'Borges' }).forEach(printjson);
+// TODO: Imprimir libros donde el nombre del autor sea 'Borges'.
 
 print("\n--- Punto 5: Españoles >= 50 ---");
-db.libros.find({ 
-    'autor.nacionalidad': 'Española', 
-    precio: { $gte: 50 } 
-}).forEach(printjson);
+// TODO: Imprimir libros de nacionalidad 'Española' con precio >= 50.
