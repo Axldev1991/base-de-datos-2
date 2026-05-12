@@ -1,0 +1,1083 @@
+272:Problemas propuestos (1.1)
+273- 1. Insertar 2 documentos en la colección clientes con '_id' no repetidos
+274- 2. Intentar insertar otro documento con clave repetida.
+275- 3. Mostrar todos los documentos de la colección libros.
+276-
+277-
+278-
+279-
+280-                                                                            8
+281-                           MongoDB Consola
+282-   4. Borrar bases de datos, colecciones o todos los documentos de una
+283-      colección
+284-Hemos visto como se crea una base de datos, una colección y se insertan
+285-documentos en la misma.
+286-Si queremos eliminar todos los documentos de una colección debemos
+287-utilizar el método "deleteMany" aplicado a una colección existente:
+288-
+289-use base1
+290-db.libros.deleteMany({})
+291-show collections
+292-
+293-Debemos pasar un objeto vacío que se indica con las llaves abiertas y
+294-cerradas {}. Luego veremos que podemos borrar solo los documentos que
+295-cumplen cierta condición.
+296-Es importante notar que luego de llamar al método deleteMany la colección
+297-"libros" sigue existiendo:
+298-
+299-
+300-
+301-
+302-Para eliminar los documentos de una colección y la colección propiamente
+303-dicha debemos emplear el método "drop":
+304-
+305-use base1
+306-db.libros.drop()
+307-show collections
+308-
+309-
+310-
+311-
+312-                                                                            9
+313-                           MongoDB Consola
+314-Luego de llamar al método drop de la colección "libros" la misma deja de
+315-existir:
+316-
+317-
+318-
+319-
+320-Para eliminar una base de datos en forma completa, es decir todas sus
+321-colecciones y documentos debemos emplear el método dropDatabase del
+322-objeto "db":
+323-
+324-show dbs
+325-use base1
+326-db.dropDatabase()
+327-show dbs
+328-
+329-El método dropDatabase elimina la base de datos activa:
+330-
+331-
+332-
+333-
+334-                                                                           10
+335-                          MongoDB Consola
+336:Problemas propuestos (1.2)
+337- 1. Crear una base de datos llamada "blog".
+338- 2. Agregar una colección llamada "posts" e insertar 1 documento con
+339-    una estructura a su elección.
+340- 3. Mostrar todas las bases de datos actuales.
+341- 4. Eliminar la colección "posts"
+342- 5. Eliminar la base de datos "blog" y mostrar las bases de datos
+343-    existentes.
+344-
+345-
+346-
+347-
+348-                                                                       11
+349-                            MongoDB Consola
+350-   5. Recuperar algunos documentos de una colección con el método
+351-      find
+352-Suponiendo que tenemos la siguiente Base de Datos:
+353-
+354-
+355-use base1
+356-db.libros.drop()
+357-
+358-db.libros.insertOne(
+359-  {
+360-    _id: 1,
+361-    titulo: 'El aleph',
+362-    autor: 'Borges',
+363-    editorial: ['Siglo XXI','Planeta'],
+364-    precio: 20,
+365-    cantidad: 50
+366-  }
+367-)
+368-db.libros.insertOne(
+369-  {
+370-    _id: 2,
+371-    titulo: 'Martin Fierro',
+372-    autor: 'Jose Hernandez',
+373-    editorial: ['Siglo XXI'],
+374-    precio: 50,
+375-    cantidad: 12
+376-  }
+377-)
+378-db.libros.insertOne(
+379-  {
+380-    _id: 3,
+381-    titulo: 'Aprenda PHP',
+382-    autor: 'Mario Molina',
+383-    editorial: ['Siglo XXI','Planeta'],
+384-    precio: 50,
+385-    cantidad: 20
+386-  }
+387-)
+388-db.libros.insertOne(
+389-  {
+390-    _id: 4,
+391-    titulo: 'Java en 10 minutos',
+392-    editorial: ['Siglo XXI'],
+393-    precio: 45,
+394-    cantidad: 1
+395-  }
+396-)
+397-
+398-
+399-Podemos recuperar todos los documentos de una colección mediante el
+400-método find:
+401-
+402-db.libros.find()
+403-
+404-
+405-
+406-
+407-                                                                      12
+408-                            MongoDB Consola
+409-El resultado de ejecutar el comando es:
+410-
+411-
+412-
+413-
+414-El método find también nos permite seleccionar solo algunos documentos
+415-que cumplen una condición:
+416-
+417-db.libros.find({_id : 1})
+418-
+419-Rescatamos el documento que almacena en el campo '_id' el valor 1:
+420-
+421-
+422-
+423-
+424-Si pasamos un valor para el campo '_id' que no existe luego el método find
+425-no regresa un documento.
+426-
+427-
+428-
+429-
+430-                                                                         13
+431-                            MongoDB Consola
+432-Podemos rescatar todos los libros que tiene un precio igual a 50:
+433-
+434-db.libros.find({precio : 50 })
+435-
+436-Luego se recuperan dos documentos que cumplen la condición:
+--
+538:Problemas propuestos (1.3)
+539-   1. Crear la colección 'articulos' en la base de datos 'base1' (eliminar la
+540-      colección previamente), cargar luego 6 documentos:
+541-
+542-use base1
+543-db.articulos.drop()
+544-
+545-db.articulos.insertOne(
+546-  {
+547-    _id: 1,
+548-    nombre: 'MULTIFUNCION HP DESKJET 2675',
+549-    rubro: 'impresora',
+550-    precio: 3000,
+551-    stock: 20
+552-  }
+553-)
+554-db.articulos.insertOne(
+555-  {
+556-    _id: 2,
+557-    nombre: 'MULTIFUNCION EPSON EXPRESSION XP241',
+558-    rubro: 'impresora',
+559-    precio: 3700,
+560-    stock: 5
+561-  }
+562-)
+563-db.articulos.insertOne(
+564-  {
+565-    _id: 3,
+566-    nombre: 'LED 19 PHILIPS',
+567-    rubro: 'monitor',
+568-    precio: 4500,
+569-    stock: 2
+570-  }
+571-)
+572-db.articulos.insertOne(
+573-  {
+574-    _id: 4,
+575-    nombre: 'LED 22 PHILIPS',
+576-    rubro: 'monitor',
+577-    precio: 5700,
+578-    stock: 4
+579-  }
+580-)
+581-db.articulos.insertOne(
+582-  {
+583-    _id: 5,
+584-    nombre: 'LED 27 PHILIPS',
+585-    rubro: 'monitor',
+586-    precio: 12000,
+587-    stock: 1
+588-  }
+589-)
+590-
+591-
+592-
+593-
+594-                                                                                17
+595-                              MongoDB Consola
+596-db.articulos.insertOne(
+597-  {
+598-    _id: 6,
+599-    nombre: 'LOGITECH M90',
+600-    rubro: 'mouse',
+601-    precio: 300,
+602-    stock: 4
+603-  }
+604-)
+605-
+606-
+607-
+608-   2. Imprimir todos los documentos de la colección 'articulos'.
+609-   3. Imprimir todos los documentos de la colección 'articulos' que no son
+610-      impresoras.
+611-   4. Imprimir todos los artículos que pertenecen al rubro de 'mouse'.
+612-   5. Imprimir todos los artículos con un precio mayor o igual a 5000.
+613-   6. Imprimir todas las impresoras que tienen un precio mayor o igual a
+614-      3500.
+615-   7. Imprimir todos los artículos cuyo stock se encuentra comprendido
+616-      entre 0 y 4.
+617-
+618-
+619-
+620-
+621-                                                                             18
+622-                            MongoDB Consola
+623-    7. Borrar documentos de una colección con los métodos deleteOne y
+624-       deleteMany
+625-Podemos eliminar todos los documentos de una colección mediante el
+626-método deleteMany y pasando un objeto literal vacío:
+627-
+628-db.libros.deleteMany({})
+629-
+630-Aprendimos también a recuperar algunos documentos con el método find
+631-empleando una serie de operadores relacionales, dichos operadores se
+632-pueden emplear en forma idéntica con los métodos deleteMany y
+633-deleteOne.
+634-Hay dos métodos para eliminar documentos:
+635-
+636--   deleteMany: Borra todos los documentos que cumplen la condición que
+637-    le enviamos.
+638-
+--
+742:Problemas propuestos (1.4)
+743- 1. Crear la colección 'articulos' en la base de datos 'base1' (eliminar la
+744-    colección previamente), cargar luego 6 documentos: Utilizar la
+745-    colección del problema propuesto anterior (1.3)
+746- 2. Imprimir todos los documentos de la colección 'articulos'.
+747- 3. Borrar los documentos de la colección 'articulos' cuyo rubro son
+748-    impresoras, utilizar las dos sintaxis que permite MongoDB.
+749- 4. Borrar todos los artículos que tienen un _id mayor o igual a 5.
+750-
+751-
+752-
+753-
+754-                                                                              22
+755-                            MongoDB Consola
+756-   7. Modificar un documento mediante el método updateOne
+757-Vimos en conceptos anteriores como insertar un documento en una
+758-colección, recuperar un documento, borrar un documento y nos está
+759-faltando otra operación fundamental que podemos hacer con un documento
+760-que es su modificación.
+761-Para modificar un documento en particular disponemos de un método
+762-llamado updateOne, veamos con un ejemplo algunas de sus posibilidades:
+763-
+764-use base1
+765-db.libros.drop()
+766-
+767-db.libros.insertOne(
+768-  {
+769-    _id: 1,
+770-    titulo: 'El aleph',
+771-    autor: 'Borges',
+772-    editorial: ['Siglo XXI','Planeta'],
+773-    precio: 20,
+774-    cantidad: 50
+775-  }
+776-)
+777-db.libros.insertOne(
+778-  {
+779-    _id: 2,
+780-    titulo: 'Martin Fierro',
+781-    autor: 'Jose Hernandez',
+782-    editorial: ['Siglo XXI'],
+783-    precio: 50,
+784-    cantidad: 12
+785-  }
+786-)
+787-db.libros.insertOne(
+788-  {
+789-    _id: 3,
+790-    titulo: 'Aprenda PHP',
+791-    autor: 'Mario Molina',
+792-    editorial: ['Siglo XXI','Planeta'],
+793-    precio: 50,
+794-    cantidad: 20
+795-  }
+796-)
+797-db.libros.insertOne(
+798-  {
+799-    _id: 4,
+800-    titulo: 'Java en 10 minutos',
+801-    editorial: ['Siglo XXI'],
+802-    precio: 45,
+803-    cantidad: 1
+804-  }
+805-)
+806-
+807-db.libros.find()
+808-
+809-db.libros.updateOne({_id : {$eq:1}} , {$set : {precio:15,cantidad:1} })
+810-
+811-db.libros.find()
+812-
+813-                                                                          23
+814-                            MongoDB Consola
+815-Hemos llamado al método updateOne con dos parámetros, el primero indica
+816-el documento a modificar y el segundo parámetro utilizamos el operador
+817-$set que es un operador de actualización seguidamente con los campos y
+818-valores a modificar.
+819-Si existe el documento con _id igual a 1 luego se modifican los campos
+820-precio y cantidad:
+821-
+822-
+823-
+824-
+825-Con las bases de datos documentales tengamos en cuenta que los
+826-documentos pueden tener distintas cantidades de campos. Por ejemplo si
+827-queremos agregar el campo descripción al libro con '_id' 4 debemos utilizar
+828-la sintaxis:
+829-
+830-db.libros.updateOne({_id: {$eq:4}} ,{$set : {descripcion: 'Cada unidad trata
+831-un tema fundamental de Java desde 0.'} })
+832-
+833-Luego de ejecutar tenemos el documento con _id 4 que contiene un nuevo
+834-campo llamado 'descripcion' con el valor 'Cada unidad trata un tema
+835-fundamental de Java desde 0.':
+836-
+837-
+838-
+839-
+840-                                                                           24
+841-                            MongoDB Consola
+842-Si queremos eliminar un campo de un documento debemos emplear el
+--
+941:Problemas propuestos (1.5)
+942-1. Crear la colección 'articulos' en la base de datos 'base1' (eliminar la
+943-colección previamente), cargar luego 6 documentos: Utilizar la colección del
+944-problema propuesto anterior (1.3)
+945-
+946-2. Imprimir todos los documentos de la colección 'articulos'.
+947-
+948-3. Modificar el precio del mouse 'LOGITECH M90'.
+949-
+950-4. Fijar el stock en 0 del artículo cuyo _id es 6.
+951-
+952-5. Agregar el campo proveedores con el array ['Martinez','Gutierrez'] para el
+953-artículo cuyo _id es 6.
+954-
+955-6. Eliminar el campo proveedores para el artículo cuyo _id es 6.
+956-
+957-
+958-
+959-
+960-                                                                            28
+961-                            MongoDB Consola
+962-   8. Modificar múltiples documentos con el método updateMany
+963-Vimos en el concepto anterior que MongoDB nos provee de un método que
+964-nos permite modificar un único documento llamado updateOne.
+965-El segundo método que nos permite actualizar documentos pero en forma
+966-masiva es el método updateMany.
+967-Veamos con un ejemplo algunas variantes del método updateMany:
+968-
+969-use base1
+970-db.libros.drop()
+971-
+972-db.libros.insertOne(
+973-  {
+974-    _id: 1,
+975-    titulo: 'El aleph',
+976-    autor: 'Borges',
+977-    editorial: ['Siglo XXI','Planeta'],
+978-    precio: 20,
+979-    cantidad: 50
+980-  }
+981-)
+982-db.libros.insertOne(
+983-  {
+984-    _id: 2,
+985-    titulo: 'Martin Fierro',
+986-    autor: 'Jose Hernandez',
+987-    editorial: ['Siglo XXI'],
+988-    precio: 50,
+989-    cantidad: 12
+990-  }
+991-)
+992-db.libros.insertOne(
+993-  {
+994-    _id: 3,
+995-    titulo: 'Aprenda PHP',
+996-    autor: 'Mario Molina',
+997-    editorial: ['Siglo XXI','Planeta'],
+998-    precio: 50,
+999-    cantidad: 20
+1000-  }
+1001-)
+1002-db.libros.insertOne(
+1003-  {
+1004-    _id: 4,
+1005-    titulo: 'Java en 10 minutos',
+1006-    editorial: ['Siglo XXI'],
+1007-    precio: 45,
+1008-    cantidad: 1
+1009-  }
+1010-)
+1011-
+1012-db.libros.find()
+1013-
+1014-db.libros.updateMany({_id : {$gt:2}} , {$set : {cantidad:0} })
+1015-
+1016-db.libros.find()
+1017-
+1018-
+1019-                                                                        29
+1020-                            MongoDB Consola
+1021-db.libros.updateMany({cantidad : {$eq:0}} , {$set : {faltantes:true} })
+1022-
+1023-db.libros.find()
+1024-
+1025-db.libros.updateMany({cantidad : {$eq:0}} , {$unset : {faltantes:true}, $set:
+1026-{cantidad: 100}} )
+1027-
+1028-db.libros.find()
+1029-
+1030-
+1031-
+1032-La primera modificación masiva la hacemos con todos los libros cuyo _id
+1033-sean mayores a 2, fijando el campo cantidad con 0:
+1034-
+1035-
+1036-
+1037-
+1038-La segunda modificación masiva la hacemos con todos los libros que
+1039-almacenan en el campo 'cantidad' el valor cero, agregando el campo
+1040-'faltantes' con el valor true:
+1041-
+--
+1056:Problemas propuestos (1.6)
+1057-1. Crear la colección 'articulos' en la base de datos 'base1' (eliminar la
+1058-colección previamente), cargar luego 6 documentos: Utilizar la colección del
+1059-problema propuesto anterior (1.3)
+1060-2. Imprimir todos los documentos de la colección 'articulos'.
+1061-3. Fijar el stock en cero para todos los artículos del rubro monitor.
+1062-4. Agregar un campo llamado 'pedir' con el valor true para todos los artículos
+1063-que tienen el campo stock en 0.
+1064-5. Eliminar el campo 'pedir' de todos los documentos
+1065-
+1066-
+1067-
+1068-
+1069-                                                                            32
+1070-                              MongoDB Consola
+1071-      9. Operaciones CRUD
+1072-Hacen referencia a cuatro operaciones básicas (vistas en capítulos
+1073-anteriores) de toda aplicación: Create (Crear), Read (Leer), Update
+1074-(Actualizar) y Delete (Borrar).
+1075-
+1076-Crear
+1077-Las operaciones de crear o insertar agregan nuevos documentos a una
+1078-colección. Si la colección no existe, se intenta crear.
+1079-MongoDB provee los siguientes métodos para crear información.
+1080-
+1081-        ● db.<colección>.insertOne({})
+1082-        Inserta un solo documento en una colección.
+1083-
+1084-        ● db.<colección>.insertMany([{},{}])
+1085-        Inserta varios documentos en una colección.
+1086-Ej:
+1087-
+1088-
+1089-
+1090-
+1091-Leer
+1092-Las operaciones de lectura consisten en obtener documentos de una
+1093-colección.
+1094-MongoDB provee los siguientes métodos:
+1095-
+1096-        ● db.<colección>.find(<filtro>)
+1097-        Devuelve una vista filtrada de una colección.
+1098-Ej:
+1099-
+1100-
+1101-
+1102-
+1103-                                                                      33
+1104-                           MongoDB Consola
+1105-Actualizar
+1106-Las operaciones de actualización consisten en la modificación de
+1107-documentos ya existentes en una colección.
+1108-MongoDB provee los siguientes métodos:
+1109-
+1110-      ● db.collection.updateOne()
+1111-      Cambia algunas porciones de un solo documento.
+1112-
+1113-      ● db.collection.updateMany()
+1114-      Cambia algunas porciones de muchos documentos.
+1115-
+1116-      ● db.collection.replaceOne()
+1117-      Reemplaza totalmente un documento.
+1118-Ej:
+1119-
+1120-
+1121-
+1122-
+1123-Borrar
+1124-Las operaciones de borrado consisten en la eliminación de documentos ya
+1125-existentes en una colección.
+1126-MongoDB provee los siguientes métodos:
+1127-
+1128-      ● db.collection.deleteOne()
+1129-      Elimina un solo documento.
+1130-
+1131-      ● db.collection.deleteMany()
+1132-      Elimina varios documentos.
+1133-Ej:
+1134-
+1135-
+1136-
+1137-
+1138-                                                                          34
+1139-                              MongoDB Consola
+1140-   10. Operadores lógicos $and, $or y $not
+1141-Cuando necesitamos construir consultas que deban cumplir varias
+1142-condiciones utilizaremos los operadores lógicos.
+1143-El operador $and lo hemos utilizando en forma implícita, por ejemplo si
+1144-tenemos:
+1145-
+1146-db.libros.find({precio : 50, cantidad : 20 })
+1147-
+1148-Con la condición anterior se recuperan todos los libros que tienen un precio
+1149-de 50 y la cantidad es 20. Las dos condiciones deben ser verdaderas para
+1150-que el documento se recupere.
+1151-La sintaxis alternativa para el find es:
+1152-
+1153-db.libros.find({$and : [{precio:50}, {cantidad:20}]   })
+1154-
+1155-El valor para el operador $and es un arreglo con cada una de las
+1156-condiciones que debe cumplir.
+--
+1245:Problemas propuestos (1.7)
+1246-    1. Crear la colección 'medicamentos' en la base de datos 'base1'
+1247-       (eliminar la colección previamente), cargar luego 6 documentos:
+1248-
+1249-use base1
+1250-db.medicamentos.drop()
+1251-
+1252-db.medicamentos.insertOne(
+1253-  {
+1254-    _id: 1,
+1255-    nombre: 'Sertal',
+1256-    laboratorio: 'Roche',
+1257-    precio: 5.2,
+1258-    cantidad: 100
+1259-  }
+1260-)
+1261-db.medicamentos.insertOne(
+1262-  {
+1263-    _id: 2,
+1264-    nombre: 'Buscapina',
+1265-    laboratorio: 'Roche',
+1266-    precio: 4.10,
+1267-    cantidad: 200
+1268-  }
+1269-)
+1270-db.medicamentos.insertOne(
+1271-  {
+1272-    _id: 3,
+1273-    nombre: 'Amoxidal 500',
+1274-    laboratorio: 'Bayer',
+1275-    precio: 15.60,
+1276-    cantidad: 100
+1277-  }
+1278-)
+1279-db.medicamentos.insertOne(
+1280-  {
+1281-    _id: 4,
+1282-    nombre: 'Paracetamol 500',
+1283-    laboratorio: 'Bago',
+1284-    precio: 1.90,
+1285-    cantidad: 200
+1286-  }
+1287-)
+1288-db.medicamentos.insertOne(
+1289-  {
+1290-    _id: 5,
+1291-    nombre: 'Bayaspirina',
+1292-    laboratorio: 'Bayer',
+1293-    precio: 2.10,
+1294-    cantidad: 150
+1295-  }
+1296-)
+1297-db.medicamentos.insertOne(
+1298-  {
+1299-    _id: 6,
+1300-    nombre: 'Amoxidal jarabe',
+1301-    laboratorio: 'Bayer',
+1302-    precio: 5.10,
+1303-    cantidad: 50
+1304-  }
+1305-)
+1306-
+1307-
+1308-
+1309-
+1310-    2. Imprimir todos los documentos de la colección 'medicamentos'.
+1311-    3. Recupere los medicamentos cuyo laboratorio sea 'Roche' y cuyo
+1312-       precio sea menor a 5.
+1313-
+1314-                                                                         38
+1315-                        MongoDB Consola
+1316-4. Recupere los medicamentos cuyo laboratorio sea 'Roche' o cuyo
+1317-   precio sea menor a 5.
+1318-5. Muestre todos los medicamentos cuyo laboratorio NO sea "Bayer"
+1319-6. Muestre todos los medicamentos cuyo laboratorio sea "Bayer" y cuya
+1320-   cantidad NO sea=100
+1321-7. Elimine todos los documentos de la colección medicamentos cuyo
+1322-   laboratorio sea igual a "Bayer" y su precio sea mayor a 10
+1323-8. Cambie la cantidad por 200, a todos los medicamentos de "Roche"
+1324-   cuyo precio sea mayor a 5
+1325-9. Borre los medicamentos cuyo laboratorio sea "Bayer" o cuyo precio
+1326-   sea menor a 3
+1327-
+1328-
+1329-
+1330-
+1331-                                                                       39
+1332-                            MongoDB Consola
+1333-   14. Cursores y sus métodos en MongoDB (find-sort-pretty-limit-skip)
+1334-Cada vez que llamamos al método find de una colección el mismo no
+1335-retorna un objeto de la clase Cursor.
+1336-Si no asignamos el valor a una variable en el shell de MongoDB luego se
+1337-muestran los documentos recuperados y se nos pide que confirmemos cada
+1338-vez que se muestran 20.
+1339-Podemos encadenar la llamada al método find con los métodos de la clase
+1340-Cursor, por ejemplo si queremos que se muestren todos los libros
+1341-ordenados por el nombre tenemos que implementar la siguiente lógica:
+1342-
+1343-use base1
+1344-db.libros.drop()
+1345-
+--
+1557:Problemas propuestos (1.8)
+1558-   1. Crear la colección 'articulos' en la base de datos 'base1' (eliminar la
+1559-      colección previamente), cargar luego 6 documentos:
+1560-
+1561-
+1562-use base1
+1563-db.articulos.drop()
+1564-
+1565-db.articulos.insertOne(
+1566-  {
+1567-    _id: 1,
+1568-    nombre: 'MULTIFUNCION HP DESKJET 2675',
+1569-    rubro: 'impresora',
+1570-    precio: 3000,
+1571-    stock: 20
+1572-  }
+1573-)
+1574-db.articulos.insertOne(
+1575-  {
+1576-    _id: 2,
+1577-    nombre: 'MULTIFUNCION EPSON EXPRESSION XP241',
+1578-    rubro: 'impresora',
+1579-    precio: 3700,
+1580-    stock: 5
+1581-  }
+1582-)
+1583-db.articulos.insertOne(
+1584-  {
+1585-    _id: 3,
+1586-    nombre: 'LED 19 PHILIPS',
+1587-    rubro: 'monitor',
+1588-    precio: 4500,
+1589-    stock: 2
+1590-  }
+1591-)
+1592-db.articulos.insertOne(
+1593-  {
+1594-    _id: 4,
+1595-    nombre: 'LED 22 PHILIPS',
+1596-    rubro: 'monitor',
+1597-    precio: 5700,
+1598-    stock: 4
+1599-  }
+1600-)
+1601-db.articulos.insertOne(
+1602-  {
+1603-    _id: 5,
+1604-    nombre: 'LED 27 PHILIPS',
+1605-    rubro: 'monitor',
+1606-    precio: 12000,
+1607-    stock: 1
+1608-  }
+1609-)
+1610-
+1611-
+1612-db.articulos.insertOne(
+1613-
+1614-                                                                                47
+1615-                                  MongoDB Consola
+1616-    {
+1617-+        _id: 6,
+1618-        nombre: 'LOGITECH M90',
+1619-        rubro: 'mouse',
+1620-        precio: 300,
+1621-        stock: 4
+1622-    }
+1623-)
+1624-
+1625-
+1626-
+1627-        2. Imprimir todos los documentos de la colección 'articulos', mostrar solo
+1628-           los campos _id y nombre.
+1629-        3. Imprimir todos los documentos de la colección 'articulos' que son
+1630-           impresoras, mostrar solo los campos nombre y precio.
+1631-        4. Imprimir todas las impresoras que tienen un precio mayor o igual a
+1632-           3500. Solo mostrar los campos _id, nombre, precio y stock
+1633-        5. Imprimir todos los documentos de la colección 'articulos' que son
+1634-           monitor, mostrar solo los campos nombre y precio ordenados de
+1635-           menor a mayor.
+1636-
+1637-
+1638-
+1639-
+1640-                                                                                48
+1641-                            MongoDB Consola
+1642-   16. Documentos embebidos: definición de campos de tipo documento
+1643-Hasta ahora hemos trabajado definiendo documentos con una serie de
+1644-campos que almacenan tipo de datos simples como enteros, reales,
+1645-cadenas de caracteres y datos compuestos de tipo arreglo.
+1646-Según el tipo de consultas que haremos a nuestros documentos debemos
+1647-definir el esquema de campos de los mismos. Supongamos que tenemos
+1648-que almacenar el dato de clientes y luego hacer consultas de donde viven y
+1649-discriminar por calle y número, luego puede tener sentido tener un campo
+1650-dirección que sea un documento donde se almacenen por separado la calle,
+1651-el número y el código postal.
+1652-Veamos con un ejemplo como creamos una colección de documentos
+1653-utilizando documentos embebidos.
+1654-
+1655-use base1
+1656-db.clientes.drop()
+1657-
+--
+1762:Problemas propuestos (1.9)
+1763-   1. Crear la colección 'libros' en la base de datos 'base1' (eliminar la
+1764-      colección previamente), cargar luego 4 documentos:
+1765-
+1766-use base1
+1767-db.libros.drop()
+1768-db.libros.insertOne(
+1769-  {
+1770-     _id: 1,
+1771-     titulo: 'El aleph',
+1772-     autor: {
+1773-        nombre: 'Borges',
+1774-        nacionalidad: 'Argentina'
+1775-     },
+1776-     editorial: ['Siglo XXI','Planeta'],
+1777-     precio: 20,
+1778-     cantidad: 50
+1779-  }
+1780-)
+1781-db.libros.insertOne(
+1782-  {
+1783-     _id: 2,
+1784-     titulo: 'Martin Fierro',
+1785-     autor: {
+1786-        nombre: 'Jose Hernandez',
+1787-        nacionalidad: 'Argentina'
+1788-     },
+1789-     editorial: ['Siglo XXI'],
+1790-     precio: 50,
+1791-     cantidad: 12
+1792-  }
+1793-)
+1794-db.libros.insertOne(
+1795-  {
+1796-     _id: 3,
+1797-     titulo: 'Aprenda PHP',
+1798-     autor: {
+1799-        nombre: 'Mario Molina',
+1800-        nacionalidad: 'Española'
+1801-     },
+1802-     editorial: ['Siglo XXI','Planeta'],
+1803-     precio: 50,
+1804-     cantidad: 20
+1805-  }
+1806-)
+1807-db.libros.insertOne(
+1808-  {
+1809-     _id: 4,
+1810-     autor: {
+1811-        nombre: 'Java en 10 minutos',
+1812-        nacionalidad: 'Española'
+1813-     },
+1814-     editorial: ['Siglo XXI'],
+1815-     precio: 45,
+1816-     cantidad: 1
+1817-  })
+1818-
+1819-
+1820-                                                                             52
+1821-                        MongoDB Consola
+1822-2. Imprimir todos los documentos de la colección 'libros'.
+1823-3. Imprimir todos los libros de autores de nacionalidad 'Argentina'.
+1824-4. Imprimir los libros de 'Borges'.
+1825-5. Imprimir todos los libros de nacionalidad 'Española' que cuestan 50 o
+1826-   más.
+1827-
+1828-
+1829-
+1830-
+1831-                                                                       53
+1832-                            MongoDB Consola
+1833-   17. Documentos embebidos: definición de campos de arreglo con
+1834-       elementos de tipo documento
+1835-Una de las ventajas fundamentales del gestor de base de datos MongoDB
+1836-es la posibilidad de crear esquemas de documentos muy flexibles y no tener
+1837-que guardar datos relacionados en distintos documentos.
+1838-Desde los primeros ejemplos hemos visto que podemos definir campos en
+1839-un documento de tipo arreglo:
+1840-
+1841-db.libros.insertOne(
+1842-  { codigo: 1,
+1843-    nombre: 'El aleph',
+1844-    autor: 'Borges',
+1845-    editoriales: ['Planeta','Siglo XXI']
+1846-  }
+1847-)
+1848-
+1849-El campo 'editoriales' es de tipo arreglo y almacena dos cadenas de
+1850-caracteres.
+1851-Podemos definir campos de tipo arreglo y almacenar en los mismos
+1852-documentos embebidos, por ejemplo:
+1853-
+1854-use base1
+1855-db.posts.drop()
+1856-
+1857-db.posts.insertOne(
+1858-  {
+1859-    _id: 1,
+1860-    titulo: 'Lenguaje Java',
+1861-    contenido: 'Uno de los lenguajes más utilizados es ...',
+1862-    comentarios: [{
+--
+2017:Problemas propuestos (1.10)
+2018-   1. Crear la colección 'libros' en la base de datos 'base1' (eliminar la
+2019-      colección previamente), cargar luego 4 documentos:
+2020-
+2021-
+2022-db.series.insertOne(
+2023-  {
+2024-    _id: 1,
+2025-    titulo: 'The big bang theory',
+2026-    productor: 'Chuck Lorre',
+2027-    actores: ['Johnny Galecki','Jim Parsons','Kaley Cuoco','Kunal Nayyar','Si
+2028-mon Helberg','Mayim Bialik','Melissa Rauch'],
+2029-    temporada1: [
+2030-       {
+2031-           capitulo1:{
+2032-             titulo:'Piloto',
+2033-             audiencia:8300000
+2034-           }
+2035-       },
+2036-       {
+2037-         capitulo2:{
+2038-             titulo:'La hipótesis del Gran Cerebro',
+2039-             audiencia:8700000
+2040-         },
+2041-       },
+2042-       {
+2043-         capitulo3:{
+2044-             titulo:'El Corolario de el Gato con Botas',
+2045-             audiencia:9200000
+2046-         }
+2047-       }
+2048-    ],
+2049-    temporada2: [
+2050-       {
+2051-         capitulo1:{
+2052-             titulo:'El paradigma del pescado malo',
+2053-             audiencia:10000000
+2054-         }
+2055-       },
+2056-       {
+2057-         capitulo2:{
+2058-             titulo:'La topología de la bragueta',
+2059-             audiencia:11000000
+2060-         }
+2061-       }
+2062-    ]
+2063-  }
+2064-)
+2065-
+2066-db.series.insertOne(
+2067-  {
+2068-    _id: 2,
+2069-    titulo: 'The Walking Dead',
+2070-    productor: 'Robert Kirkman',
+2071-    actores: ['Andrew Lincoln','Jon Bernthal','Sarah Wayne Callies','Laurie H
+2072-olden','Jeffrey DeMunn','Steven Yeun'],
+2073-
+2074-                                                                             59
+2075-                                 MongoDB Consola
+2076-        temporada1: [
+2077-           {
+2078-             capitulo1:{
+2079-                titulo:'TS 19',
+2080-                audiencia:7000000
+2081-             }
+2082-           },
+2083-           {
+2084-             capitulo2:{
+2085-                titulo:'Wildfire',
+2086-                audiencia:8200000
+2087-             }
+2088-           },
+2089-           {
+2090-             capitulo3:{
+2091-                titulo:'Díselo a las ranas',
+2092-                audiencia:9100000
+2093-             }
+2094-           }
+2095-        ],
+2096-        temporada2: [
+2097-           {
+2098-             capitulo1:{
+2099-                titulo:'Lo que queda por delante',
+2100-                audiencia:12000000
+2101-             }
+2102-           },
+2103-           {
+2104-             capitulo2:{
+2105-                titulo:'Sangría',
+2106-                audiencia:13000000
+2107-             }
+2108-           }
+2109-        ]
+2110-    }
+2111-)
+2112-
+2113-
+2114-
+2115-
+2116-        2. Imprimir todos los documentos de la colección 'series'.
+2117-        3. Imprimir los datos de todas las temporadas de la serie 'The big bang
+--
+2328:Problemas propuestos (1.11)
+2329-   1. Crear la colección 'alumnos' en la base de datos 'base1' (eliminar la
+2330-      colección previamente), cargar luego 3 documentos:
+2331-
+2332-
+2333-use base1
+2334-
+2335-db.alumnos.drop()
+2336-
+2337-db.alumnos.insertOne(
+2338-  {
+2339-    _id: 20456123,
+2340-    apellido: 'Gonzalez',
+2341-    nombre: 'Ana',
+2342-    domicilio: 'Colon 123',
+2343-    fechanacimiento: new Date(1990,7,15)
+2344-  }
+2345-)
+2346-db.alumnos.insertOne(
+2347-  {
+2348-    _id: 45123845,
+2349-    apellido: 'Juarez',
+2350-    nombre: 'Bernardo',
+2351-    domicilio: 'Sucre 456',
+2352-    fechanacimiento: new Date(1964,0,1)
+2353-  }
+2354-)
+2355-db.alumnos.insertOne(
+2356-  {
+2357-    _id: 16567512,
+2358-    apellido: 'Perez',
+2359-    nombre: 'Laura',
+2360-    domicilio: '21 de Septiembre 3233',
+2361-    fechanacimiento: new Date(1972,3,2)
+2362-  }
+2363-)
+2364-
+2365-db.alumnos.find().pretty()
+2366-
+2367-
+2368-
+2369-   2. Imprimir todos los documentos de la colección alumnos.
+2370-   3. Imprimir solo el apellido y la fecha de nacimiento.
+2371-   4. Imprimir todos los datos ordenados por la fecha de nacimiento de
+2372-      mayor a menor.
+2373-   5. Imprimir todos los alumnos que nacieron a partir de 1970.
+2374-
+2375-
+2376-
+2377-
+2378-                                                                              67
+2379-                              MongoDB Consola
+2380-   20. Tipo de dato Date en MongoDB
+2381-MongoDB permite definir la carga de datos binarios (por ejemplo archivos
+2382-jpg, png, pdf etc.) en un campo de un documento, siempre y cuando no
+2383-supere el límite de 16Mb definido por el gestor de base de datos por motivos
+2384-de eficiencia. Si tenemos que almacenar archivos muy grandes como
+2385-podrían ser un archivo mp4 con una película debemos utilizar otra técnica,
+2386-como por ejemplo que en el campo del documento se almacene la URL
+2387-donde se encuentra la película.
+2388-Desde el shell de Mongo estamos bastante limitados para la carga de un
+2389-campo de tipo binario pero podemos hacerlo creando una variable y
+2390-almacenando el valor retornado por BinData:
+2391-
+2392-use base1
+2393-
+2394-db.usuarios.drop()
+2395-
+2396-var datobinario=BinData(0,'e8MEnzZoFyMmD7WSHdNrFJyEk8M=')
+2397-
+2398-db.usuarios.insertOne(
+2399-  {
+2400-    nombre:'marcos',
+2401-    clave:'abc123',
+2402-    fotoperfil:datobinario
+2403-  }
+2404-)
+2405-
+2406-db.usuarios.find().pretty()
+2407-
+2408-La ejecución del bloque anterior nos almacena un documento con un campo
+2409-con formato 'Binary Data':
+2410-
+2411-
+2412-
+2413-
+2414-                                                                          68
+2415-                            MongoDB Consola
+2416-Recordemos que en el mundo real cuando almacenemos campos de tipo
+2417-Binary Data lo haremos desde una aplicación creada con alguno de los
+2418-tantos lenguajes que soporta MongoDB como pueden ser: C, C++, C#, Go,
+2419-Java, Node.js, Perl, PHP, Phyton, Ruby o Scala.
+2420-Las ventajas de tener los datos binarios dentro de los documentos son:
+2421-      Proporciona el motor de base de datos alta disponibilidad y
+2422-       replicación de datos.
+2423-      Una arquitectura de aplicación más simple al tener centralizado todos
+2424-       los datos.
+2425-      Cuando se usan conjuntos de réplicas distribuidas geográficamente,
+2426-       MongoDB distribuirá automáticamente los datos a centros de datos
+2427-       geográficamente distintos.
+2428-      El almacenamiento de datos en la base de datos aprovecha los

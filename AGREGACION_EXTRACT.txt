@@ -1,0 +1,452 @@
+   Base de Datos II
+   Yanina Scudero
+
+
+   Concepto e Instalación
+   Agregación
+
+
+
+
+Base de Datos No SQL
+             Base de Datos II
+             Yanina Scudero
+
+
+             Concepto e Instalación
+             Agregación
+
+
+Agregación
+Las operaciones basadas en agregaciones nos permiten procesar la data que
+tenemos registrada para obtener resultados que aportan información útil.
+Usualmente, estas operaciones las utilizamos para agrupar registros o
+contarlos.
+Se comparan con los group by y count que usualmente utilizamos en bases de
+datos relacionales, aunque también incluyen otras operaciones como sort o
+limit, para ordenar y mostrar un límite de registros respectivamente.
+Para poder realizar estas operaciones de agregación MongoDB nos da 3
+alternativas: la tubería de agregación (aggregation pipeline), la función
+MapReduce, y operaciones de agregación con propósito simple.
+              Base de Datos II
+              Yanina Scudero
+
+
+              Concepto e Instalación
+              Agregación
+
+
+Tubería de Agregación
+Para utilizar la tubería de agregación de MongoDB, utilizamos el método
+aggregate de la colección sobre la cual deseemos realizar las operaciones.
+
+        db.collection.aggregate( [ { <etapa> }, { <etapa> } ] );
+
+Dicho método recibe como parámetro un arreglo de “etapas”, en la que cada
+etapa consta de un objeto que representa una operación a realizar.
+
+La data pasa por las etapas en el orden en que se pongan en el arreglo, es decir,
+la data resultante de la primera etapa, es la entrada de la segunda etapa, y así
+consecutivamente hasta que la última etapa retorna el resultado final obtenido.
+             Base de Datos II
+             Yanina Scudero
+
+
+             Concepto e Instalación
+             Agregación
+
+
+Tubería de Agregación
+
+       db.collection.aggregate( [ { <etapa> }, { <etapa> } ] );
+
+Cada etapa está compuesta por un operador de etapa que representa una
+función y un objeto que representa una o varias expresiones que se pasa
+como parámetro a la función.
+         Base de Datos II
+         Yanina Scudero
+
+
+         Concepto e Instalación
+         Agregación
+
+
+Tubería de Agregación
+         Base de Datos II
+         Yanina Scudero
+
+
+         Concepto e Instalación
+         Agregación
+
+
+Tubería de Agregación
+             Base de Datos II
+             Yanina Scudero
+
+
+             Concepto e Instalación
+             Agregación
+
+
+Operadores de etapa
+
+● {$match: { } }
+Este operador funciona de forma similar al método find() que ya vimos en las
+operaciones de crud. Básicamente nos permite filtrar documentos de la
+colección según la consulta que pasemos como parámetro.
+
+       db.estudiantes.aggregate([{$match : {nombre : 'Juan'}}])
+             Base de Datos II
+             Yanina Scudero
+
+
+             Concepto e Instalación
+             Agregación
+
+
+Operadores de etapa
+
+● {$match: { } }
+Permite obtener el número de documentos($count) que se tienen en la
+etapa específica de la agregación en la que se llama, pasamos como parámetro
+un string que servirá como alias a la consulta.
+
+db.estudiantes.aggregate([{$match : {edad : { $lt : 20}}},
+                          {$count : "Estudiantes menores a 20 años"}])
+              Base de Datos II
+              Yanina Scudero
+
+
+              Concepto e Instalación
+              Agregación
+
+
+Operadores de etapa
+
+● {$project: { <especificación(es)> } }
+Permite seleccionar los campos de un documento para mostrar en el
+resultado.
+                                              Muestra : 1   No muestra : 0
+
+       db.estudiantes.aggregate([{$project : {nombre:1, _id:0}}])
+
+El _id se muestra por defecto, por lo tanto se debe elegir cuando no mostrarlo.
+               Base de Datos II
+               Yanina Scudero
+
+
+               Concepto e Instalación
+               Agregación
+
+
+Operadores de etapa
+
+● {$project: { <especificación(es)> } }
+Permite crear alias para los nombres de los campos, deben encerrarse entre
+“” con el signo $
+
+db.estudiantes.aggregate([{$project : {_id:0, Nom:"$nombre", Ape:"$apellido" }}])
+              Base de Datos II
+              Yanina Scudero
+
+
+              Concepto e Instalación
+              Agregación
+
+
+Operadores de etapa
+
+● {$project: { <especificación(es)> } }
+Permite utilizar operadores de string($concat) para formatear el resultado.
+
+db.estudiantes.aggregate([{$project : {_id:0,
+                         nombre_Completo : {$concat : ["$nombre"," ","$apellido"]}
+                         }}])
+
+Ver operadores de string para MongoDB
+               Base de Datos II
+               Yanina Scudero
+
+
+               Concepto e Instalación
+               Agregación
+
+
+Operadores de etapa
+
+● {$project: { <especificación(es)> } }
+Permite ordenar($sort) los documentos obtenidos en la agregación. Como
+parámetro recibe un objeto con los diferentes campos sobre los cuales se
+ordenará, y un orden. El orden puede ser 1 si es ascendente o -1 si es
+descendente.
+
+db.estudiantes.aggregate([{$project : {nombre:1,edad:1,_id:0}},
+                         {$sort : {edad : 1}}])
+              Base de Datos II
+              Yanina Scudero
+
+
+              Concepto e Instalación
+              Agregación
+
+
+Operadores de etapa
+
+● {$project: { <especificación(es)> } }
+Permite limitar($limit) el número de documentos obtenidos por la agregación
+en un entero que pasamos como parámetro.
+
+       db.estudiantes.aggregate([{$project : {nombre:1,edad:1,_id:0}},
+                                 {$sort : {edad : 1}},
+                                 {$limit : 3}])
+              Base de Datos II
+              Yanina Scudero
+
+
+              Concepto e Instalación
+              Agregación
+
+
+Operadores de etapa
+
+● {$project: { <especificación(es)> } }
+Permite saltar($skip) los n primeros documentos que se obtengan en la
+agregación, donde n es un entero que se pasa como parámetro.
+
+       db.estudiantes.aggregate([{$project : {nombre:1,edad:1,_id:0}},
+                                 {$sort : {edad : 1}},
+                                 {$skip:2},
+                                 {$limit : 3}])
+                Base de Datos II
+                Yanina Scudero
+
+
+                Concepto e Instalación
+                Agregación
+
+
+Operadores de etapa
+
+● { $group: { _id: , : { : }, … } }
+El commando group agrupa documentos según una determinada expresión y
+genera un documento por cada grupo el cual será la salida de esta etapa, y la
+entrada para la próxima etapa en la tubería.
+Cada documento generado está compuesto por un _id que tendrá como valor
+el resultado de la expresión el cual será la clave primaria del documento, por lo
+tanto, este _id es obligatorio.
+                Base de Datos II
+                Yanina Scudero
+
+
+                Concepto e Instalación
+                Agregación
+
+
+Operadores de etapa
+
+● { $group: { _id: , : { : }, … } }
+
+
+db.estudiantes.aggregate([{$group : { _id : '$programa', count : {$sum : 1}}}])
+Agrupa los estudiantes por el programa que cursan
+
+El id de cada documento generado será el mismo campo “programa”, y como
+campo adicional usamos un contador, el cual utiliza el acumulador $sum.
+                Base de Datos II
+                Yanina Scudero
+
+
+                Concepto e Instalación
+                Agregación
+
+
+Operadores de etapa
+
+● { $group: { _id: , : { : }, … } }
+
+
+db.estudiantes.aggregate([{$group : { _id : {$lt : ['$edad',18]},
+                                        edades : {$push : {edad : '$edad'}}}}])
+
+La expresión ({$lt : [‘$edad’,18]}) retorna true o false, por lo que estos son los
+ids de cada grupo generado, y cada documento es clasificado en el grupo
+respectivo dependiendo si su valor cumple con el criterio.
+              Base de Datos II
+              Yanina Scudero
+
+
+              Concepto e Instalación
+              Agregación
+
+
+Operadores de etapa
+
+● { $unwind: {<expresión> }
+Dada una colección universities con
+la siguiente estructura:
+                Base de Datos II
+                Yanina Scudero
+
+
+                Concepto e Instalación
+                Agregación
+
+
+Operadores de etapa
+
+● { $unwind: {<expresión> }
+Nos permite trabajar con los valores de los campos dentro de un array.
+                     db.universities.aggregate([
+                      { $match : { name : 'USAL' } },
+                      { $unwind : '$students' },
+                      { $project : { _id : 0, 'students.year' : 1, 'students.number' : 1 } },
+                      { $sort : { 'students.number' : -1 } }
+                     ])
+Si en los documentos de entrada hay un campo array , a veces tendrá que imprimir el documento
+varias veces, una por cada elemento de array.
+                Base de Datos II
+                Yanina Scudero
+
+
+                Concepto e Instalación
+                Agregación
+
+
+Operadores de etapa
+
+● { $count: {<expresión> }
+Nos permite contabilizar los documentos de una colección o resultado.
+
+                     db.universities.aggregate([
+                     { $match : { isActive : true } },
+                     { $count : 'usuariosactivos'}])
+
+● Comenzamos con un grupo de usuarios.
+● La primera etapa selecciona sólo los usuarios activos
+● La segunda etapa cuenta cuántos usuarios quedan después del filtro.
+             Base de Datos II
+             Yanina Scudero
+
+
+             Concepto e Instalación
+             Agregación
+
+
+Operadores de etapa
+
+● {$sortByCount: <expresión> }
+Permite hacer un $group dada la expresión que pasamos como parámetro y
+un $count de todos los elementos, y posteriormente, ordenarlo según el
+número de elementos de forma descendente.
+
+db.estudiantes.aggregate([{$sortByCount : '$programa'}])
+              Base de Datos II
+              Yanina Scudero
+
+
+              Concepto e Instalación
+              Agregación
+
+
+Operadores de etapa
+
+● {$sort: <expresión> }
+Permite hacer un ordenamiento según el criterio 1:ascendente -1:descendente
+
+db.empleados.aggregate([                        Resultado:
+ {$sort:{'nombre':-1}},                         [ { nombre: 'Pedro' },
+ {$project : { _id: 0, nombre: 1 } }            { nombre: 'Juan' },
+])                                              { nombre: 'Ana' } ]
+             Base de Datos II
+             Yanina Scudero
+
+
+             Concepto e Instalación
+             Agregación
+
+
+Operadores de etapa
+
+● {$lookup: <expresión> }
+Si necesitamos unir los datos de dos colecciones, emplearemos el operador
+$lookup, el cual realiza un left outer join a una colección de la misma base de
+datos para filtrar los documentos de la colección joineada.
+El resultado es un nuevo campo array para cada documento de entrada, el cual
+contiene los documentos que cumplen el criterio del join.
+              Base de Datos II
+              Yanina Scudero
+
+
+              Concepto e Instalación
+              Agregación
+
+
+Operadores de etapa
+
+● {$lookup: <expresión> }
+El operador $lookup utiliza cuatro parámetros:
+       from: colección con la que se realiza el join.
+       localField: campo de la colección origen, la que viene de la agregación
+       db.origen.aggregate, que hace la función de clave ajena.
+       foreignField: campo en la colección indicada en from que permite la
+       unión (sería la clave primaria de la colección sobre la que se realiza el
+       join).
+       as: nombre del array que contendrá los documentos enlazados.
+             Base de Datos II
+             Yanina Scudero
+
+
+             Concepto e Instalación
+             Agregación
+
+
+Operadores de etapa
+● $lookup:
+Dado el siguiente modelo:
+
+-Buscar el “Nombre” de los
+empleados del Departamento 1
+ordenado por nombre
+                Base de Datos II
+                Yanina Scudero
+
+
+                Concepto e Instalación
+                Agregación
+
+
+Operadores de etapa
+● $lookup:
+db.departamentos.aggregate([
+ { $match : { _id : 1 }},               _id departamento = 1
+ { $lookup : {
+    from : 'empleados',                 join con “empleados”
+    localField : '_id',                                          Como la relación siempre va a
+    foreignField : 'idDepto',                                    provocar la creación de un
+    as : 'EmpleadosDepto1' }},                                   array, mediante $unwind lo
+                                                                 podemos acceder
+ {$unwind:'$EmpleadosDepto1'},
+ {$sort:{'EmpleadosDepto1.nombre': 1}},            ordeno por nombre
+ {$project : { _id:0, 'EmpleadosDepto1.nombre': 1 } }])     muestro nombre del empleado
+                   Base de Datos II
+                   Yanina Scudero
+
+
+                   Concepto e Instalación
+                   Agregación
+
+
+Operadores de etapa
+● $lookup:
+Dado el siguiente modelo:
+
+-Buscar el “Nombre” de los
+empleados del Departamento 1
+ordenado por nombre
+Resultado:
+[
+    { EmpleadosDepto1: { nombre: 'Ana' } },
+    { EmpleadosDepto1: { nombre: 'Juan' } }
+]
+

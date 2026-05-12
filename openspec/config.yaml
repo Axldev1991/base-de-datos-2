@@ -1,0 +1,15 @@
+project: BD2_Preparacion
+stack:
+  core: MongoDB
+  docs: Markdown, PDF
+  scripts: JavaScript (mongosh)
+persistence:
+  mode: hybrid
+  engram_project: axel
+testing:
+  strict_tdd: false
+  runner: none
+conventions:
+  language: es-AR (Rioplatense)
+  exercise_format: markdown_atomic
+  storage_path: EJERCICIOS_PDF/

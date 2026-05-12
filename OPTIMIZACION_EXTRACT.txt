@@ -1,0 +1,229 @@
+       Base de Datos II
+       Yanina Scudero
+
+
+       Concepto
+       Optimizaciónede
+                     Instalación
+                       Consultas en SQL
+
+
+
+
+Base de Datos SQL
+Optimización de Consultas
+              Base de Datos II
+              Yanina Scudero
+
+
+              Concepto
+              Optimizaciónede
+                            Instalación
+                              Consultas en SQL
+
+
+La optimización de consultas en bases de datos relacionales es el proceso de
+mejorar el rendimiento de las consultas SQL para que se ejecuten de la manera
+más eficiente posible, utilizando menos recursos (tiempo, CPU, memoria) y
+reduciendo el tiempo de respuesta, especialmente cuando se manejan grandes
+volúmenes de datos.
+Aspectos clave de la optimización de consultas en bases de datos relacionales:
+1. Uso adecuado de índices
+2. Evitar el uso excesivo de Select *
+3. Optimización de uniones (Join)
+4. Uso de funciones de agregación eficientemente
+5. Limitar el uso de Order By y Group By
+6. Análisis de planes de ejecución
+                  Base de Datos II
+                  Yanina Scudero
+
+
+                  Concepto
+                  Optimizaciónede
+                                Instalación
+                                  Consultas en SQL
+
+
+1.   Uso adecuado de índices
+ Los índices son estructuras de datos que mejoran la velocidad de las consultas al permitir una
+ búsqueda más rápida. Si bien los índices aceleran las lecturas, pueden ralentizar las inserciones,
+ actualizaciones y eliminaciones, ya que cada vez que los datos cambian, el índice también debe
+ actualizarse.
+ Principales consideraciones sobre índices:
+ ● Índices en claves primarias y foráneas: Las claves primarias y las claves foráneas deben
+     estar indexadas automáticamente por el sistema de gestión de bases de datos (DBMS). Si no
+     están indexadas, las operaciones de búsqueda, actualización y eliminación de registros serán
+     mucho más lentas.
+                  Base de Datos II
+                  Yanina Scudero
+
+
+                  Concepto
+                  Optimizaciónede
+                                Instalación
+                                  Consultas en SQL
+
+
+1.   Uso adecuado de índices
+ Los índices son estructuras de datos que mejoran la velocidad de las consultas al permitir una
+ búsqueda más rápida. Si bien los índices aceleran las lecturas, pueden ralentizar las inserciones,
+ actualizaciones y eliminaciones, ya que cada vez que los datos cambian, el índice también debe
+ actualizarse.
+ Principales consideraciones sobre índices:
+ ● Índices en columnas de uso frecuente: Si una columna es frecuentemente utilizada en
+     consultas de búsqueda (WHERE), ordenamiento (ORDER BY) o como parte de una condición
+     de unión (JOIN), puede ser útil crear un índice en esa columna.
+                  Base de Datos II
+                  Yanina Scudero
+
+
+                  Concepto
+                  Optimizaciónede
+                                Instalación
+                                  Consultas en SQL
+
+
+1.   Uso adecuado de índices
+ Los índices son estructuras de datos que mejoran la velocidad de las consultas al permitir una
+ búsqueda más rápida. Si bien los índices aceleran las lecturas, pueden ralentizar las inserciones,
+ actualizaciones y eliminaciones, ya que cada vez que los datos cambian, el índice también debe
+ actualizarse.
+ Principales consideraciones sobre índices:
+ ● Índices compuestos: Los índices compuestos (o multi-columna) son útiles cuando las
+     consultas involucran varias columnas al mismo tiempo, como en búsquedas que filtran por
+     más de una columna.
+ Ejemplo: Si tienes una tabla EMPLEADOS y a menudo consultas por el apellido y edad , puedes
+ crear un índice compuesto en esas dos columnas:
+           CREATE INDEX idx_apellido_edad ON empleados(apellido, edad);
+              Base de Datos II
+              Yanina Scudero
+
+
+              Concepto
+              Optimizaciónede
+                            Instalación
+                              Consultas en SQL
+
+
+2.  Evitar el uso excesivo de Select *
+En lugar de usar SELECT * (que selecciona todas las columnas de una tabla),
+selecciona solo las columnas que realmente necesitas. Esto reduce la cantidad
+de datos que se deben leer y enviar desde la base de datos, mejorando el
+rendimiento.
+
+Consulta ineficiente:
+        SELECT * FROM empleados;
+
+Consulta optimizada:
+        SELECT nombre, apellido, salario FROM empleados;
+               Base de Datos II
+               Yanina Scudero
+
+
+               Concepto
+               Optimizaciónede
+                             Instalación
+                               Consultas en SQL
+
+
+3.   Optimización de uniones (Join)
+Las uniones (JOIN) son una de las operaciones más costosas en términos de
+rendimiento, especialmente cuando se realizan entre grandes tablas. Aquí hay
+algunas estrategias para optimizarlas:
+Usar el tipo de JOIN adecuado: Los INNER JOIN son generalmente más
+rápidos que los LEFT JOIN o RIGHT JOIN, ya que solo devuelven registros
+coincidentes en ambas tablas. Si no necesitas registros de la tabla izquierda o
+derecha cuando no hay coincidencias, usa INNER JOIN
+Filtrar antes de unir: Si es posible, filtra los datos antes de hacer la unión para
+reducir el número de registros que necesitan ser combinados.
+              Base de Datos II
+              Yanina Scudero
+
+
+              Concepto
+              Optimizaciónede
+                            Instalación
+                              Consultas en SQL
+
+
+3.   Optimización de uniones (Join)
+              Base de Datos II
+              Yanina Scudero
+
+
+              Concepto
+              Optimizaciónede
+                            Instalación
+                              Consultas en SQL
+
+
+4.   Uso de funciones de agregación eficientemente
+ Las funciones de agregación (sum, count, avg, min, max) pueden ser costosas
+ si no se utilizan correctamente. Aquí algunos consejos para optimizarlas:
+
+ Usar índices en columnas de agregación: Si estás realizando agregaciones
+ sobre columnas específicas, asegúrate de que esas columnas estén indexadas.
+
+ Evitar el uso innecesario de DISTINCT: El uso de DISTINCT puede afectar el
+ rendimiento, ya que requiere que la base de datos elimine duplicados. Si no es
+ estrictamente necesario, evita su uso. Si tienes una consulta que usa count
+ sobre una columna, asegúrate de que la columna de búsqueda esté indexada.
+              Base de Datos II
+              Yanina Scudero
+
+
+              Concepto
+              Optimizaciónede
+                            Instalación
+                              Consultas en SQL
+
+
+5.   Limitar el uso de Order By y Group By
+ Aunque ORDER BY y GROUP BY son útiles, pueden ser costosos cuando se
+ utilizan sobre grandes volúmenes de datos. Aquí algunos consejos para
+ optimizar su uso:
+
+ Filtrar antes de ordenar: Si puedes reducir la cantidad de datos antes de
+ ordenarlos, el proceso será más rápido. Filtra los resultados antes de usar
+ ORDER BY
+ Limitar el número de resultados: Si solo necesitas un número limitado de
+ resultados, usa LIMIT para evitar ordenar y agrupar grandes volúmenes de
+ datos innecesarios.
+               Base de Datos II
+               Yanina Scudero
+
+
+               Concepto
+               Optimizaciónede
+                             Instalación
+                               Consultas en SQL
+
+
+5.    Limitar el uso de Order By y Group By
+Ej:
+         SELECT nombre, salario
+         FROM empleados
+         WHERE salario > 50000
+         ORDER BY salario DESC
+         LIMIT 10;
+              Base de Datos II
+              Yanina Scudero
+
+
+              Concepto
+              Optimizaciónede
+                            Instalación
+                              Consultas en SQL
+
+
+6.  Análisis de planes de ejecución
+La mayoría de los sistemas de bases de datos tienen herramientas de análisis
+de consultas, como el Plan de Ejecución. El plan de ejecución te muestra cómo
+se está ejecutando una consulta, qué índices se están utilizando, si se está
+haciendo un escaneo completo de la tabla (table scan), y más. Esto te puede
+ayudar a identificar cuellos de botella y posibles optimizaciones.
+
+Comando para obtener el plan de ejecución en MySQL:
+
+EXPLAIN SELECT * FROM empleados WHERE salario > 50000;
+
